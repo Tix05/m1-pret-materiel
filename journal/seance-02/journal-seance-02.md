@@ -59,7 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non car l'échappement HTML est nécessaire. Il faut les 2 car l'autre protege le base de donnee tandis que l'echappment protege le navigateur de l'user.
 
 ---
 
