@@ -34,7 +34,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |20h16 | 1 |Initialisation de l'application |Sur la methode de connexion au  BDD |Documenter avec l'IA |
-| | 2 | | | |
+|20h44 | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : le `...` est un argument de tableau, on ne connait pas à l'avance ce qui vas arrivé et c'est lui qui gère. Il faut declarer 404 si l'URL n'existe pas et le 405 si l'URL existe mais pas la bonne methode. Car le parametre arrive en string et c'est pour la comprehension qu'i faut convertir en entier.
+
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
