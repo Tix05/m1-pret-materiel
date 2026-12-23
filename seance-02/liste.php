@@ -2,7 +2,7 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$equipements = $pdo->query('SELECT * FROM equipements')->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -24,9 +24,9 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
             Mode sombre
         </button>
         <nav class="flex items-center space-x-4">
-            <a href="index.html" class="dark:text-white">Accueil</a>
-            <a href="liste.html" class="dark:text-white">Équipements</a>
-            <a href="formulaire.html" class="dark:text-white">Nouveau prêt</a>
+            <a href="index.php" class="dark:text-white">Accueil</a>
+            <a href="liste.php" class="dark:text-white">Équipements</a>
+            <a href="formulaire.php" class="dark:text-white">Nouveau prêt</a>
         </nav>
     </header>
 
