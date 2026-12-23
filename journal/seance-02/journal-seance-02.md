@@ -5,11 +5,11 @@
 | **Numéro ETU** |ETU005846 |
 | **Nom et prénom** |HERINIAINA Tiavina Todisoa Antonio |
 | **Date** |23/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | Environ 3h|
 | **Dépôt public** |https://github.com/Tix05/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
-| **Système et version de PHP** | |
+| **Dernier commit** | seance-02|
+| **Système et version de PHP** | Linux et mac OS php 8.6.1|
 
 ---
 
