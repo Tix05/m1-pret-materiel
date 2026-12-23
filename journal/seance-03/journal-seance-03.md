@@ -36,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |20h16 | 1 |Initialisation de l'application |Sur la methode de connexion au  BDD |Documenter avec l'IA |
 |20h44 | 2 |Configuration des routes |sur la configuration du router.php |Documentation avec IA |
 |21h26 | 3 |Configuration du projet de base |Difficulté sur les fonction dans helpers |Documenter l'IA |
-| | 4 | | | |
+|22h15 | 4 |Completion de code dans le tableau | Aucun difficulté rencontré | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -65,15 +65,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` |200 |200 |
+| `GET /equipements/` |200 |200 |
+| `GET /equipements/3?q=x` |200 |200 |
+| `GET /equipements/999` |404 |404 |
+| `GET /equipements/abc` |404 |404 |
+| `POST /equipements` |405 |405 |
+| `GET /prets/3/retour` |405 |405 |
+| `POST /prets/3/retour` (prêt déjà rendu) |404 |404 |
+| `GET /index.php` |404 |404 |
 
 ---
 
@@ -92,13 +92,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 1,2,3
+- **Essai seul avant le prompt (durée, résultat)** : j'ai essayer de coder sans me documenter mais il y avait plein d'erreur et je suis perdue
+- **Prompt envoyé** : Peut tu me proposer des code de php sur (pour chaque partie) pour que je puisse me documenter et expliquer les syntaxe
+- **Réponse retenue (résumé)** : Des exemples de code PHP accompagnés d'explications sur les syntaxes et leur fonctionnement notamment pour la connexion à la base de données, la configuration des routes et les fonctions helpers
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : Relecture des explications comparaison avec mon code et tests de fonctionnement dans le navigateur
+- **Apprentissage (une phrase, avec vos mots)** : J'ai pu comprendre certaine syntaxe et organiser mon code
 
 ### Échange n° 2
 
