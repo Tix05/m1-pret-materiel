@@ -34,8 +34,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |20h16 | 1 |Initialisation de l'application |Sur la methode de connexion au  BDD |Documenter avec l'IA |
-|20h44 | 2 | | | |
-| | 3 | | | |
+|20h44 | 2 |Configuration des routes |sur la configuration du router.php |Documentation avec IA |
+|21h26 | 3 |Configuration du projet de base |Difficulté sur les fonction dans helpers |Documenter l'IA |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -53,7 +53,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : 5 sont accessible ce qui sont dans templates à part layout car layout gère le header et footer pour tout les pages. chaque page ne contient maintenant que le corps du page (main).
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
