@@ -36,8 +36,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |09h50 | 3 |ajout formulaire d'ajout dans formulaire.php | Difficulté rencontrée sur le syntaxe php | Demander à l'IA de m'apprendre certaine syntaxe php |
 |13h25 | 4 |Afficher les information des équipements dans detail.php | Difficulté rencontrée sur le syntaxe|Demander à l'IA de m'apprendre certaine syntaxe php |
 |13h43 | 5 |Ajouter footer et header dans include| Aucun difficulté rencontré | |
-|14h10 | 6 | | | |
-| | 7 | | | |
+|14h10 | 6 |Tester la faille XSS | sur le compréhension du faille XSS |Se documenter sur la faille |
+|16h22 | 7 |Ajouter un tableau de bord dans index.php| Pas de difficulé | |
 
 ### Questions posées par le TP
 
@@ -88,11 +88,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
+- **Ligne de code sans échappement** : 
 - **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Comportement observé dans la page** : le texte n'est pas afficher
+- **Explication** : Si il n'y as pas d'echappement cette script serait executer au lieu de l'interpreter comme un simple texte
+- **Correction appliquée et résultat** : ajout de l'echappement et elle interprete cela comme un simple texte en base
 
 ---
 
@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : 3/2
 - **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Prompt envoyé** : Propose moi des syntaxes PHP pour que je puisse comprendre le PHP
+- **Réponse retenue** (résumé) : code avec explication
 - **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : relecture du code
+- **Apprentissage** (une phrase, avec vos mots) : 
 
 ### Échange n° 2
 
@@ -136,10 +136,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : D
+- **Démarche suivie** : copier le template de liste.php après cela nettoyage puis création du requete pour récuperer le nombre par états en utilisant count() et grouper selon les états
 - **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : Pas de limites
 
 ---
 
@@ -147,7 +147,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> LA difference entre GET et POST est GET : pour recuperer des données POST : pour envoyer des données. dans liste.php : $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) et pour le POST le formiulaire dans formulaire.php.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
@@ -159,47 +159,47 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Il faut rediriger pour voir le donnée directement à jour dans la liste.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> La difference est que include charge toujours la page meme si il y a des warning ou erreur tandis que require est le contraire, elle ne charge jamais la page au cas ou il y a un erreur.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> exemple index.php au lieu de utiliser des balise semantique, l'utilisation directe de p et de span.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : les gestion des faille
+- **Une notion encore floue** : les requêtes préparées
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 30 %
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
+  1.manque de syntaxe php
+  2.logique des contexte
   3.
-- **Question à poser en début de séance 3** :
+- **Question à poser en début de séance 3** : Ma comprehension de syntaxe est ok?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | x | ☐ |
+| Connexion et requêtes avec PDO | ☐ | x | ☐ | ☐ |
+| Requêtes préparées | ☐ | x | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | x | ☐ | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | x | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé
