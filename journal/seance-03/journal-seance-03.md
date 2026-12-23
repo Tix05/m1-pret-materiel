@@ -33,7 +33,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+|20h16 | 1 |Initialisation de l'application |Sur la methode de connexion au  BDD |Documenter avec l'IA |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -44,7 +44,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : il y a un methode GET qui s'affiche avec le cle URI, chemin et requete et a chaque changement du lien les valeur change et quand c'est ceci `/equipements/3?q=cam` le requete a une valeur. /public est devenu la racine du serveur car on a declarer dans /public/index.php le endpoint du requete HTTP.
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 

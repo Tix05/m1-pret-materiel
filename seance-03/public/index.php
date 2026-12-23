@@ -1,19 +1,7 @@
 <?php
-require __DIR__ . '/inc/db.php';
+header('Content-Type: text/plain; charset=UTF-8');
 
-$pdo = connecter();
-$etats = $pdo->query('SELECT etat, COUNT(*) AS nombre FROM equipements GROUP BY etat')->fetchAll();
-?>
-<?php
-$titre = 'Accueil';
-include __DIR__ . '/inc/header.php';
-?>
-
-<main class="max-w-5xl mx-auto p-6 space-y-6">
-    <h2 class="text-2xl font-bold">Tableau de bord</h2>
-    <?php foreach ($etats as $ligne): ?>
-        <p><?= e($ligne['etat']) ?> : <span><?= (int) $ligne['nombre'] ?></span></p>
-    <?php endforeach; ?>
-</main>
-
-<?php include __DIR__ . '/inc/footer.php'; ?>
+echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";
+echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";
+echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";
+echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";
