@@ -32,7 +32,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |09h05 | 1 |remplissage des trou | les synthaxe php |Demander à l'IA de m'apprendre certaine syntax php |
-|09h30 | 2 | | | |
+|09h30 | 2 |mise en place du code php dans liste.php |Aucun difficulté | |
+|09h50 | 3 | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,7 +48,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :`<?= ... ?>` sert à afficher un valeur dans un balise html tandis que `<?php echo ... ?>` est utilisé pour les boucle et condition. `(int)` est devant `$eq['id']` pour que le resultat soit toujours un entier. 
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
