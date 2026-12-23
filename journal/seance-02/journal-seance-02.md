@@ -34,8 +34,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |09h05 | 1 |remplissage des trou | les synthaxe php |Demander à l'IA de m'apprendre certaine syntax php |
 |09h30 | 2 |mise en place du code php dans liste.php |Aucun difficulté | |
 |09h50 | 3 |ajout formulaire d'ajout dans formulaire.php | Difficulté rencontrée sur le syntaxe php | Demander à l'IA de m'apprendre certaine syntaxe php |
-|13h25 | 4 | | | |
-| | 5 | | | |
+|13h25 | 4 |Afficher les information des équipements dans detail.php | Difficulté rencontrée sur le syntaxe|Demander à l'IA de m'apprendre certaine syntaxe php |
+|13h43 | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
 
