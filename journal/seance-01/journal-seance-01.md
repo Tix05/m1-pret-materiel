@@ -8,7 +8,7 @@
 | **Durée réelle** | 2h|
 | **Dépôt public** |https://github.com/Tix05/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** |seance-01 |
 
 ---
 
@@ -32,12 +32,12 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-|20:44 | 1 |Remplissage des trous | pas de difficulé | |
-|21:10 | 2 |remplissage des trou | pas de difficulé | |
+|20:44 | 1 |Remplissage des trous | pas de difficulté | |
+|21:10 | 2 |remplissage des trou | pas de difficulté | |
 |21:20 | 3 |amelioration du style de liste.html avec tailwind |choix du classe tailwind |essayer par classe ce qui rend le bon style |
-|21:59 | 4 | | | |
-|22:20 | 5 | | | |
-|22:43 | 6 | | | |
+|21:59 | 4 |Tester la responsivité de la page liste.html | pas de difficulté | |
+|22:20 | 5 |mise en place de la page detail.html | pas de difficulté | |
+|22:43 | 6 |mise en place du fonctionnalité de changement de theme |un peu de difficulté sur le mise en place du methode de changement de theme pour tailwind | Documentation de tailwind |
 
 ### Questions posées par le TP
 
@@ -151,9 +151,9 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-01/` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
+- [x] Tag `seance-01` créé et poussé
