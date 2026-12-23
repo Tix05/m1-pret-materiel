@@ -35,8 +35,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |09h30 | 2 |mise en place du code php dans liste.php |Aucun difficulté | |
 |09h50 | 3 |ajout formulaire d'ajout dans formulaire.php | Difficulté rencontrée sur le syntaxe php | Demander à l'IA de m'apprendre certaine syntaxe php |
 |13h25 | 4 |Afficher les information des équipements dans detail.php | Difficulté rencontrée sur le syntaxe|Demander à l'IA de m'apprendre certaine syntaxe php |
-|13h43 | 5 | | | |
-| | 6 | | | |
+|13h43 | 5 |Ajouter footer et header dans include| Aucun difficulté rencontré | |
+|14h10 | 6 | | | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 22 lignes était identique. include permet à la page de se charger meme si il y a un erreur tandis que avec require la page ne se charge jamais.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
