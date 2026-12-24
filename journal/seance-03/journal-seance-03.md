@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |20h44 | 2 |Configuration des routes |sur la configuration du router.php |Documentation avec IA |
 |21h26 | 3 |Configuration du projet de base |Difficulté sur les fonction dans helpers |Documenter l'IA |
 |22h15 | 4 |Completion de code dans le tableau | Aucun difficulté rencontré | |
-| | 5 | | | |
+|17h28 | 5 |Tester les differentes routes apres avoir mis la base dans le dossier public | pas de difficulé rencontrer |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -57,7 +57,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Il ne faut pas mettre les donnée sensible dans le dossier public car c'est dans cette partie que le serveur à accès il faut donc mettre ailleure sauf dans public et mentionner dans gitignore les fichier sensible par exemmple la base les environnement.
 
 ---
 
