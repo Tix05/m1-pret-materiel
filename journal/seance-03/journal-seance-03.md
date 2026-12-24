@@ -137,60 +137,61 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Le point d'entrée unique est le index.php dans le dossier public. il resout le protection des donnée sensible on appliqquant un seul point d'entrée, dans la seance 02 tout les fichier est accessible via le serveur.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Car c'est le seul point d'entrée par le serveur
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Elle contient tout les chemin du routes pour l'isoler il faut utiliser la fonction parse_url pour extraire proprement.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> La difference est que 404 veut dire que c'est introuvable tandis que 405 est trouve mais methode non autorisé.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> ob_start permet d'ouvir la memoire et ob_get_clean pour recuperer ce qqui est dans le memoire puis fermer
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> premiere defaut : la declaration des require_once dans index.php qui peut provoquer un collision de nom
+deuxieme defaut : le sql dans les actions n'est pas pratique car elle melange le contexte logique et la recuperation des données
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : l'utilisation de chaque fichier separer et la creation du point d'entrée.
+- **Une notion encore floue** : l'organisation d'un vrai projet
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Trois limites de mon code actuel (pour la séance 4)** :
+- **Part du travail assistée par l'IA** (estimation en %) : 40 %
+- **Trois limites de mon code actuel (pour la séance 4)** : pas de limite
   1.
   2.
   3.
-- **Question à poser en début de séance 4** :
+- **Question à poser en début de séance 4** : comment mettre en place le MVC dans mon projet seance 03
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | x | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | x | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | x | ☐ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | x | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | x | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
+- [x] Tag `seance-03` créé et poussé
