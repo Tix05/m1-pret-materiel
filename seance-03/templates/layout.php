@@ -23,29 +23,34 @@
         </nav>
     </header>
 
+    <?php if (isset($_SESSION['confirme'])): ?>
+        <p role="status" class="mx-4 mt-4 rounded bg-green-100 p-3 text-green-800 w-fit"><?= e($_SESSION['confirme']) ?></p>
+        <?php unset($_SESSION['confirme']); ?>
+    <?php endif; ?>
+
     <?= $contenu ?>
 
     <footer class="border-t mt-20 p-4">
-    <p class="text-center text-sm text-gray-500">© 2026 ITUniversity</p>
-</footer>
-<script>
-    const bouton = document.getElementById("theme-toggle");
+        <p class="text-center text-sm text-gray-500">© 2026 ITUniversity</p>
+    </footer>
+    <script>
+        const bouton = document.getElementById("theme-toggle");
 
-    if (localStorage.getItem("theme") === "dark") {
-        document.documentElement.classList.add("dark");
-    }
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+        }
 
-    function actualiserBouton() {
-        const sombre = document.documentElement.classList.contains("dark");
-        bouton.textContent = sombre ? "Mode clair" : "Mode sombre";
-    }
+        function actualiserBouton() {
+            const sombre = document.documentElement.classList.contains("dark");
+            bouton.textContent = sombre ? "Mode clair" : "Mode sombre";
+        }
 
-    actualiserBouton();
-
-    bouton.addEventListener("click", function() {
-        const sombre = document.documentElement.classList.toggle("dark");
-        localStorage.setItem("theme", sombre ? "dark" : "light");
         actualiserBouton();
-    });
-</script>
+
+        bouton.addEventListener("click", function() {
+            const sombre = document.documentElement.classList.toggle("dark");
+            localStorage.setItem("theme", sombre ? "dark" : "light");
+            actualiserBouton();
+        });
+    </script>
 </body>

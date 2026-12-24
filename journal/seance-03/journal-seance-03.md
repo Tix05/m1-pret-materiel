@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |21h26 | 3 |Configuration du projet de base |Difficulté sur les fonction dans helpers |Documenter l'IA |
 |22h15 | 4 |Completion de code dans le tableau | Aucun difficulté rencontré | |
 |17h28 | 5 |Tester les differentes routes apres avoir mis la base dans le dossier public | pas de difficulé rencontrer |
-| | 6 | | | |
+|18h03 | 6 |Ajouter la feature de message de confirmation | sur l'utilisation du fonction session_start() | Documenter avec l'IA |
 
 ### Questions posées par le TP
 
@@ -102,13 +102,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 6 / niveau 3
+- **Essai seul avant le prompt (durée, résultat)** : 10 min / je ne sais pas comment declarer avec session_start()
+- **Prompt envoyé** : comment utiliser session_start avec php ?
+- **Réponse retenue (résumé)** : la fonction pour l'utilisatin du fonction
+- **Réponse rejetée ou modifiée, avec la raison** : les explication inutile
+- **Vérification effectuée (documentation, test, relecture du code)** : verifier la fonction pour enregistrer un pret
+- **Apprentissage (une phrase, avec vos mots)** : je sais maintenant créer un session et l'appliquer
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -126,10 +126,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : Documentation sur session_start() / demander des exemple pour appliquer cette fonction / corriger mon code.
 - **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : pas de limite constaté
 
 ---
 

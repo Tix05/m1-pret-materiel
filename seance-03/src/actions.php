@@ -77,6 +77,7 @@ function action_enregistrer()
     $req->execute([$choix]);
 
     $pdo->commit();
+    $_SESSION['confirme'] = 'Prêt enregistré.';
     rediriger('/equipements/' . $choix);
   }
 
@@ -122,5 +123,6 @@ function action_retour($id)
     $req->execute([$id]);
 
     $pdo->commit();
+    $_SESSION['confirmation'] = 'Retour enregistré.';
     rediriger('/equipements/' . $id);
 }
