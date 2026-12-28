@@ -25,4 +25,10 @@ class Controller
         self::vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
         exit;
     }
+
+    public static function json(array $json_data): void
+    {
+        header('Content-Type: application/json');
+        echo json_encode($json_data);
+    }
 }

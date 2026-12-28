@@ -5,10 +5,10 @@
 | **Numéro ETU** |ETU005846  |
 | **Nom et prénom** |HERINIAINA Tiavina Todisoa Antonio  |
 | **Date** |28/12/2026  |
-| **Durée réelle** | |
+| **Durée réelle** |environ 3h |
 | **Dépôt public** | https://github.com/Tix05/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** |commit partie 6 seance 4 |
 | **Système et version de PHP** |Ubuntu / php 8.5.4  |
 
 ---
@@ -38,7 +38,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |21h09 | 3 |Modification des fichier et creation des fonctions |Difficulté rencontrer sur les fonction et syntaxe |Documenter l'IA |
 |22h15 | 4 |Modification du fichier de test models.php |Difficulte sur le code de test  |documenter l'IA |
 |22h37 | 5 |Ajout d'un validation de moin de 14 jours pour un pret |aucune difficulté rencontrée | |
-| | 6 | | | |
+|23h01 | 6 |Ajout d'un reponse json d'equipement |aucun difficulté rencontrée | |
 
 ### Questions posées par le TP
 
@@ -90,23 +90,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 3 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : j'ai écrit les classes Request, Controller, Router, les controleurs et le modèle Pret avec des méthodes static, mais l'application ne marchait pas
+- **Prompt envoyé** : suit mon code corrige juste ce qui est a corriger
+- **Réponse retenue (résumé)** : les corrections sur mon code : renommer router.php en Router.php, corriger le chemin des vues avec le layout, utiliser les vraies colonnes de la BDD, mettre la validation dans Pret::valider() et écrire la table des routes avec [Classe::class, 'méthode']
+- **Réponse rejetée ou modifiée, avec la raison** : la première proposition réécrivait tout avec des constructeurs et j'ai tester de supprimer car c'etait encore inutile
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture du code et test de toutes les routes
+- **Apprentissage (une phrase, avec vos mots)** : j'ai compris comment le routeur appelle une méthode de controleur avec [Classe::class, 'méthode'] et que le nom du fichier doit etre exactement le nom de la classe pour l'autoload
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 4 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : j'ai commencé le fichier tests/modeles.php avec le define de DB_FILE vers un fichier temporaire mais je ne savais pas comment continuer le test
+- **Prompt envoyé** : comment faire un test avec des models
+- **Réponse retenue (résumé)** : un script avec la fonction verifier() qui affiche OK ou ÉCHEC, une copie du tableau du pret pour chaque cas d'erreur, la suppression de la base temporaire avec unlink() et exit(1) en cas d'échec
+- **Réponse rejetée ou modifiée, avec la raison** : la première version était trop compliquée pour moi (opérateur + sur les tableaux, comparaison des messages exacts), j'ai demandé une version plus simple.
+- **Vérification effectuée (documentation, test, relecture du code)** : exécution de php tests/modeles.php (toutes les vérifications OK, code de sortie 0) et vérification que la vraie base data/pret.sqlite n'a pas changé
+- **Apprentissage (une phrase, avec vos mots)** : je sais maintenant tester les modèles sans navigateur en utilisant une base temporaire
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -124,10 +124,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : C
+- **Démarche suivie** : creation du fonction json dans le Controller.php puis utilisation de cette fonction dans EquipementController.php en ajoutant le valeur Equipements::tous puis declaration du chemin dans routes pour afficher dans le navigateur le donnée json.
 - **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : pas de limite
 
 ---
 
@@ -135,60 +135,61 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> le modele sert a recuperer et envoyer des données(requete SQL), vue sert a afficher l'interface graphique et les templates, controleur sert a liée le modèle et le vue
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> le modèle ne contient ni HTML ni methode HTTP, et le contrôleur comme la vue n'écrivent jamais de SQL c'est a dire que il passe toujours par le modèle
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> le role du chargeur automatique est de bien definir le nom du classe au cas ou elle est fausse. le role de l'association d'une fichier à une classe est que le code reste lisible et pratique.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> car la teste du modèle depend du test des requete mais le navigateur attend les données et le rendu seulement.
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> une méthode static s'appelle sans objet comme Equipement::tous() et une méthode d'instance a besoin d'un objet comme $stmt->execute().
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> tout les fonctions repose sur static et difficile a gerer si la base change surtout pour les tests et pas de protection sur les formulaire
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : le fonctionnement de bout en bout d'un methode MVC
+- **Une notion encore floue** : les fichiers de teste
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 40%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
+  1. Le router
+  2. La validation
+  3. Le chargeur automatique
   3.
-- **Question à poser en début de séance 5** :
+- **Question à poser en début de séance 5** : difference du MVC fait maison et du Flight qui gere un MVC ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | x | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | x | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | x | ☐ |
+| Écrire un test automatisé simple | ☐ | x | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | x | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] Captures dans `journal/seance-04/captures/`
+- [x] Sources placées dans `seance-04/`, commits poussés
+- [x] Tag `seance-04` créé et poussé

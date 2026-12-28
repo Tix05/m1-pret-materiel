@@ -25,4 +25,9 @@ class EquipementController
         $prets = Pret::deEquipement($id);
         Controller::vue('detail', ['eq' => $equipement, 'prets' => $prets], 'Détail');
     }
+
+    public static function api(): void
+    {
+        Controller::json(Equipement::tous());
+    }
 }
