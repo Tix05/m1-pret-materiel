@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |20h05 | 1 | Configuration du projet seance 04|Pas de difficulté rencontrée | |
 |20h40 | 2 |Ajout du chargeur autoload.php |Pas de difficulté rencontrée | |
 |21h09 | 3 |Modification des fichier et creation des fonctions |Difficulté rencontrer sur les fonction et syntaxe |Documenter l'IA |
-| | 4 | | | |
+|22h15 | 4 |Modification du fichier de test models.php |Difficulte sur le code de test  |documenter l'IA |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -56,7 +56,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : par exemple dans le views il faut un navigateur pour tester le rendu de l'affichage.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
