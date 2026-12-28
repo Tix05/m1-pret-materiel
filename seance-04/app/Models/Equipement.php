@@ -21,33 +21,21 @@ class Equipement
 
     public static function disponibles(): array
     {
-        $stmt = Database::get()->query('SELECT * FROM equipements WHERE disponible = 1');
+        $stmt = Database::get()->query("SELECT * FROM equipements WHERE etat = 'Disponible'");
         return $stmt->fetchAll();
     }
 
     public static function estDisponible(int $id): bool
     {
-        $stmt = Database::get()->prepare('SELECT disponible FROM equipements WHERE id = :id');
+        $stmt = Database::get()->prepare('SELECT etat FROM equipements WHERE id = :id');
         $stmt->execute([':id' => $id]);
         $result = $stmt->fetch();
-        return $result && $result['disponible'] == 1;
+        return $result && $result['etat'] === 'Disponible';
     }
 
     public static function decompte(): array
     {
-        $stmt = Database::get()->query('SELECT disponible, COUNT(*) AS nombre FROM equipements GROUP BY disponible');
-
-        $resultats = $stmt->fetchAll();
-
-        $decompte = [
-            0 => 0,
-            1 => 0
-        ];
-
-        foreach ($resultats as $resultat) {
-            $decompte[(int)$resultat['disponible']] = (int)$resultat['nombre'];
-        }
-
-        return $decompte;
+        $stmt = Database::get()->query('SELECT etat, COUNT(*) AS nombre FROM equipements GROUP BY etat');
+        return $stmt->fetchAll();
     }
 }

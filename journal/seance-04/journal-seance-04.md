@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 |20h05 | 1 | Configuration du projet seance 04|Pas de difficulté rencontrée | |
 |20h40 | 2 |Ajout du chargeur autoload.php |Pas de difficulté rencontrée | |
-| | 3 | | | |
+|21h09 | 3 |Modification des fichier et creation des fonctions |Difficulté rencontrer sur les fonction et syntaxe |Documenter l'IA |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -52,7 +52,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : pour qu'elle soit accessible depuis d'autre fichier. On gagne un code plus lisible et plus structurer.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
