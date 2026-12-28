@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |20h40 | 2 |Ajout du chargeur autoload.php |Pas de difficulté rencontrée | |
 |21h09 | 3 |Modification des fichier et creation des fonctions |Difficulté rencontrer sur les fonction et syntaxe |Documenter l'IA |
 |22h15 | 4 |Modification du fichier de test models.php |Difficulte sur le code de test  |documenter l'IA |
-| | 5 | | | |
+|22h37 | 5 |Ajout d'un validation de moin de 14 jours pour un pret |aucune difficulté rencontrée | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -60,7 +60,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : Un fichier, dans le modele pret. si c'etatit en seance 02 il faut melanger le requete sql avec le html et si chaque page a la fonction pret il falait creer une par une.
 
 ---
 
@@ -68,19 +68,19 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
+| Nombre de vérifications écrites et nombre réussies |Aucun retour |oui |
+| `grep -rn "Database" app/Controllers app/Views` |Aucun retour |oui |
+| `grep -rnE "echo|<html|<div" app/Models` |Aucun retour  |oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` |Aucun retour |oui |
 | Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : differencier le date de sortie et date de retour et comparer à 14 jours: Fichier : `app/Models/Pret.php` 
+- **Même modification dans la séance 2 : fichiers concernés** : 
+- **Conclusion sur la séparation des responsabilités** : code plus lisible et plus pratique
 
 ---
 

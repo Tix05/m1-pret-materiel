@@ -27,6 +27,8 @@ class Pret
             $erreurs[] = 'Dates obligatoires.';
         } elseif ($valeurs['date_retour'] < $valeurs['date_sortie']) {
             $erreurs[] = 'Retour avant la sortie.';
+        } elseif ((new \DateTime($valeurs['date_sortie']))->diff(new \DateTime($valeurs['date_retour']))->days > 14) {
+            $erreurs[] = 'Un prêt ne peut pas dépasser 14 jours.';
         }
         if (!Equipement::estDisponible($valeurs['equipement'])) {
             $erreurs[] = 'Équipement non disponible.';
