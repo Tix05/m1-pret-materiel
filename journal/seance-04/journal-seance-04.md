@@ -33,8 +33,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-|20h05 | 1 | | | |
-| | 2 | | | |
+|20h05 | 1 | Configuration du projet seance 04|Pas de difficulté rencontrée | |
+|20h40 | 2 |Ajout du chargeur autoload.php |Pas de difficulté rencontrée | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle la fonction chargeur quand je definit un source depuit le dossier App. Il y a une erreur qui dit que Undefined type '(nom du classe faux)'
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
