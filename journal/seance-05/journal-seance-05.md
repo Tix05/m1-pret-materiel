@@ -4,11 +4,11 @@
 |---|---|
 | **Numéro ETU** |ETU005846  |
 | **Nom et prénom** |HERINIAINA Tiavina Todisoa Antonio  |
-| **Date** |  |
-| **Durée réelle** | |
+| **Date** |29/12/2026  |
+| **Durée réelle** |environ 3h |
 | **Dépôt public** |https://github.com/Tix05/m1-pret-materiel  |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** | |
+| **Dernier commit** |commit partie 6 seance 4 |
 | **Système et version de Composer et PHP** |Ubuntu / Composer 2.11.4 / PHP 8.6.1  |
 
 ---
@@ -38,7 +38,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |21h22 | 3 |migration des controleur et vues |pas de difficulté | |
 |21h45 | 4 |Remplissage du tableau dans un brouillon et conclusion dans le journal |Pas de difficulté | |
 |21h57 | 5 |comprehension du code flight |Difficulte a retrouver les fonction utiliser |faire un recherche des fonction dans le code |
-| | 6 | | | |
+|22h21 | 6 |Creation du api json qqui renvoir un donnee json d'un eqquipement precis |pas de difficulté | |
 
 ### Questions posées par le TP
 
@@ -89,13 +89,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2/niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 10 min environ route ne marche pas
+- **Prompt envoyé** : comment creer des route avec flight ?
+- **Réponse retenue (résumé)** : une route s'écrit avec Flight::route('GET /equipements/@id:\d+', [EquipementController::class, 'detail']) : la méthode HTTP, l'adresse, puis le contrôleur et sa méthode. Il ne faut pas mettre de parenthèses autour de \d+, sinon l'identifiant arrive vide
+- **Réponse rejetée ou modifiée, avec la raison** : l'IA proposait @id:[0-9]+ j'ai gardé @id:\d+ car c'est la même chose et je l'utilisais déjà en séance 4
+- **Vérification effectuée (documentation, test, relecture du code)** :test de /, /equipements, /equipements/2 et /equipements/abc dans le navigateur
+- **Apprentissage (une phrase, avec vos mots)** : avec flight je déclare l'adresse et la méthode à appeler et c'est flight qui crée le controleur et lui envoie l'identifiant en texte
 
 ### Échange n° 2
 
@@ -123,10 +123,11 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- 
+- **Démarche suivie** : Creation du fonction apiWithId pour recuperer l'equipement en json
+- **Résultat** (captures dans `journal/seance-05/captures/`) : 
+- **Limites constatées** : Pas de limite
 
 ---
 
@@ -134,60 +135,58 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer dans PHP sert à la gestion de dependance et installe les library pour un projet.
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> parce queq c'est composer.lock qui garde tout les version des dependances qui fait fonctionner le projet correctement.
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> grace a la fonction route de flight qui gere a la fois le requete http et qui appele le classe du controleur.
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> flight affiche un simple texte tandis que dans la seance 4 elle renvoie code 405 seulement.
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> Requete SQL, validation du formulaire
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> un micro framework est ideale pour la partie technique mais il ne connaît pas les règles de mon application.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : l'utilite d'un micro framework
+- **Une notion encore floue** : les different autre fonction de flight
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 6** :
+- **Part du travail assistée par l'IA** (estimation en %) : environ 30%
+- **Résultat de l'installation de Docker (pour la séance 6)** : 
+  1. apres la commande sudo docker run hello-world il y a un message de docker.
+- **Question à poser en début de séance 6** : comment gerer les dependance avec docker.
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | x | ☐ |
+| Déclarer des routes avec contraintes | ☐ | x | ☐ | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | x | ☐ |
+| Lire le code source d'une bibliothèque | ☐ | x | ☐ | ☐ |
+| Comparer code maison et framework | ☐ | x | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
-- [ ] Tag `seance-05` créé et poussé
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-05/` du dépôt public
+- [x] Captures dans `journal/seance-05/captures/`
+- [x] Sources placées dans `seance-05/`, commits poussés
+- [x] Tag `seance-05` créé et poussé

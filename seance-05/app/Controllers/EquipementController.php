@@ -32,4 +32,16 @@ class EquipementController
     {
         Flight::json(Equipement::tous());
     }
+
+    public static function apiWithId(string $id): void
+    {
+        $equipement = Equipement::trouver((int) $id);
+
+        if (!$equipement) {
+            Flight::json(['erreur' => 'Équipement introuvable.'], 404);
+            return;
+        }
+
+        Flight::json($equipement);
+    }
 }
