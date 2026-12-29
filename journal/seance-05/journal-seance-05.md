@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |19h59 | 2 |Creation du route flight |Difficulté sur l'utilisation de flight |Documenter sur flight |
 |21h22 | 3 |migration des controleur et vues |pas de difficulté | |
 |21h45 | 4 |Remplissage du tableau dans un brouillon et conclusion dans le journal |Pas de difficulté | |
-| | 5 | | | |
+|21h57 | 5 |comprehension du code flight |Difficulte a retrouver les fonction utiliser |faire un recherche des fonction dans le code |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -56,7 +56,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : les 2 donne 405 quand j'ai fait le methode not allowed mais flight donne un simple texte et je dois aussi ecrire /d+ sans () sinon il recoit vide. La documentation donne juste comment utiliser flight mais le code source decrit comment le code fonctionne.
 
 ---
 
@@ -77,9 +77,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : vendor/flightphp/core/flight/net/Route.php ligne 156 @id:[0-9]+ devient (?P<id>[0-9]+)
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : vendor/flightphp/core/flight/Engine.php lignes 701-702
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : vendor/flightphp/core/flight/Engine.php lignes 928
 
 ---
 
