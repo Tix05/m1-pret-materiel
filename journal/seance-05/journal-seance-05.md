@@ -34,7 +34,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |19h42 | 1 |Initialisation du micro framework Flight avec composer |Pas de difficultté rencontrer | |
-| | 2 | | | |
+|19h59 | 2 |Creation du route flight |Difficulté sur l'utilisation de flight |Documenter sur flight |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : C'est Flight qqui le fait. elle fait internal serveur error. 127.0.0.1:59926 [500]: GET /equipements/2 ca veut dire que la fonction attent un int au lieu de string et le php plante.
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 

@@ -1,12 +1,10 @@
 <?php
-session_start();
-require __DIR__ . '/../config/config.php';
 require __DIR__ . '/../vendor/autoload.php';
-require __DIR__ . '/../app/helpers.php';
+require __DIR__ . '/../config/config.php';
+require RACINE . '/app/helpers.php';
 
-use App\Core\Request;
-use App\Core\Router;
+Flight::set('flight.views.path', RACINE . '/app/Views');
 
-$routes = require __DIR__ . '/../config/routes.php';
+require RACINE . '/config/routes.php';
 
-Router::repartir(Request::methode(), Request::chemin(), $routes);
+Flight::start();

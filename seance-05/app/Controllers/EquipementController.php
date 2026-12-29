@@ -4,30 +4,31 @@ namespace App\Controllers;
 
 use App\Models\Equipement;
 use App\Models\Pret;
-use App\Core\Controller;
+use Flight;
 
 class EquipementController
 {
     public static function liste(): void
     {
+        $recherche = trim((string) (Flight::request()->query->q ?? ''));
         $equipements = Equipement::tous();
-        Controller::vue('liste', ['equipements' => $equipements], 'Equipements');
+        vue('liste', ['equipements' => $equipements], 'Equipements');
     }
 
-    public static function detail(int $id): void
+    public static function detail(string $id): void
     {
         $equipement = Equipement::trouver($id);
 
         if (!$equipement) {
-            Controller::erreur(404, "Équipement introuvable.");
+            erreur(404, "Équipement introuvable.");
         }
 
         $prets = Pret::deEquipement($id);
-        Controller::vue('detail', ['eq' => $equipement, 'prets' => $prets], 'Détail');
+        vue('detail', ['eq' => $equipement, 'prets' => $prets], 'Détail');
     }
 
     public static function api(): void
     {
-        Controller::json(Equipement::tous());
+        Flight::json(Equipement::tous());
     }
 }

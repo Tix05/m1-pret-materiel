@@ -25,3 +25,22 @@ function chemin_courant(): string
     $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
     return $chemin === '/' ? '/' : trim($chemin, '/');
 }
+
+function vue(string $nom, array $donnees, string $titre): void
+{
+    Flight::render($nom, $donnees, 'contenu');
+    Flight::render('layout', ['titre' => $titre]);
+}
+
+function erreur(int $code, string $message): void
+{
+    http_response_code($code);
+    vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
+    exit;
+}
+
+function rediriger(string $chemin): void
+{
+    header('Location: ' . url($chemin));
+    exit;
+}
