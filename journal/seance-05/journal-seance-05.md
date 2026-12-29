@@ -35,8 +35,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 |19h42 | 1 |Initialisation du micro framework Flight avec composer |Pas de difficultté rencontrer | |
 |19h59 | 2 |Creation du route flight |Difficulté sur l'utilisation de flight |Documenter sur flight |
-| | 3 | | | |
-| | 4 | | | |
+|21h22 | 3 |migration des controleur et vues |pas de difficulté | |
+|21h45 | 4 |Remplissage du tableau dans un brouillon et conclusion dans le journal |Pas de difficulté | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -52,7 +52,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+> Réponse : avec flight il fait la lecture de la requete et la redirection mais je dois toujours écrire moi-même les modèles et les requêtes SQL, la validation du formulaire, la session, et les fonctions afficher() et erreur() pour la mise en page. Ma conclusion est que flight est ideale pour la partie technique mais il ne connaît pas les règles de mon application comme la limite de 14 jours pour un pret
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
@@ -64,14 +64,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | 200| oui|
+| `GET /equipements/2` |200 |oui |
+| `GET /equipements/abc` |404 |oui |
+| `GET /equipements/999` |404 |oui |
+| `POST /prets/nouveau` avec des données invalides | 500|non |
+| `POST /prets/nouveau` avec des données valides (code de redirection) |500 |non |
+| `GET /prets/3/retour` (route déclarée en POST seulement) |method not allowed |oui |
+| `php tests/modeles.php` | tout ok| oui|
 
 ---
 

@@ -9,6 +9,6 @@ class AccueilController
     public static function index(): void
     {
         $etats = Equipement::decompte();
-        vue('acceuil', ['etats' => $etats], 'Accueil');
+        afficher('acceuil', ['etats' => $etats], 'Accueil');
     }
 }

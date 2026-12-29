@@ -10,9 +10,9 @@ class PretController
 {
     public static function formulaire(): void
     {
-        vue('formulaire', [
+        afficher('formulaire', [
             'erreurs' => [],
-            'choix' => (int) Flight::get('equipement'),
+            'choix' => (int) (Flight::request()->query->equipement ?? 0),
             'disponible' => Equipement::disponibles(),
             'valeurs' => [],
         ], 'Formulaire');
@@ -34,10 +34,11 @@ class PretController
         if (!$erreurs) {
             Pret::enregistrer($valeurs);
             $_SESSION['confirme'] = 'Prêt enregistré.';
-            rediriger('/equipements/' . $valeurs['equipement']);
+            Flight::redirect('/equipements/' . $valeurs['equipement']);
+            return;
         }
 
-        vue('formulaire', [
+        afficher('formulaire', [
             'erreurs' => $erreurs,
             'choix' => $valeurs['equipement'],
             'disponible' => Equipement::disponibles(),
@@ -45,8 +46,9 @@ class PretController
         ], 'Formulaire');
     }
 
-    public static function retour(int $id): void
+    public static function retour(string $id): void
     {
+        $id = (int) $id;
         if (!Equipement::trouver($id)) {
             erreur(404, 'Équipement introuvable.');
         }
@@ -56,6 +58,7 @@ class PretController
         }
 
         $_SESSION['confirme'] = 'Retour enregistré.';
-        rediriger('/equipements/' . $id);
+        Flight::redirect('/equipements/' . $id);
+        return;
     }
 }

@@ -12,11 +12,12 @@ class EquipementController
     {
         $recherche = trim((string) (Flight::request()->query->q ?? ''));
         $equipements = Equipement::tous();
-        vue('liste', ['equipements' => $equipements], 'Equipements');
+        afficher('liste', ['equipements' => $equipements], 'Equipements');
     }
 
     public static function detail(string $id): void
     {
+        $id = (int) $id;
         $equipement = Equipement::trouver($id);
 
         if (!$equipement) {
@@ -24,7 +25,7 @@ class EquipementController
         }
 
         $prets = Pret::deEquipement($id);
-        vue('detail', ['eq' => $equipement, 'prets' => $prets], 'Détail');
+        afficher('detail', ['eq' => $equipement, 'prets' => $prets], 'Détail');
     }
 
     public static function api(): void
