@@ -37,7 +37,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 |20h30 | 2 |Comprehension du dockerfile |La comprehension de chaque ligne de dockerfile |Documenter avec l'IA |
 |21h06 | 3 |Docker compose et configuration |La composition de docker-compose.yml |se documenter sur cette fichier |
 |21h42 | 4 |Persistance des données |Aucune difficulté rencontré | |
-| | 5 | | | |
+|22h15 | 5 |couche et cache |sur le regard des couche |bien regarder le log apres reconstruction |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -60,7 +60,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse : 
+> Réponse : A chaque modification apres copy tout les couche est reinitialiser meme composer install .
 
 ---
 
@@ -68,23 +68,35 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `docker compose up --build` : application accessible sur `http://localhost:8080` | | |
-| Logs du premier démarrage : création de la base | | |
-| Logs d'un second démarrage : pas de recréation | | |
-| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | | |
-| `docker compose down -v` puis `docker compose up` : état de la base | | |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`) | | |
-| `php tests/modeles.php` sur la machine hôte | | |
+| `docker compose up --build` : application accessible sur `http://localhost:8080` |200 |oui |
+| Logs du premier démarrage : création de la base |base creer |oui |
+| Logs d'un second démarrage : pas de recréation |pas de deuxieme creation juste des logs de docker |oui |
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? |oui present |oui |
+| `docker compose down -v` puis `docker compose up` : état de la base |base initialiser |oui |
+| Application lancée sans Docker (`php -S localhost:8000 -t public`) |se lance toujours grace au condition |oui |
+| `php tests/modeles.php` sur la machine hôte | tout les test passe| oui |
 
 ---
 
 ## 4. Expériences A et B (parties 4 et 5)
 
-- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :
-- **Expérience B : durée de la 2e construction sans modification** :
-- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
-- **Expérience B : taille de l'image et couche la plus lourde** :
+- **Expérience A : résultat avec volume, avec `down -v`, sans volume** : il dit que le volumes est undefined.
+- **Expérience B : durée de la 2e construction sans modification** : 0.8 s
+- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :4 couche apres modification d'une vue (                        0.0s
+ => [stage-0 10/13] COPY . .                                                           0.1s
+ => [stage-0 11/13] RUN composer dump-autoload --optimize     && mkdir -p data     &&  0.6s
+ => [stage-0 12/13] COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh             0.1s
+ => [stage-0 13/13] RUN chmod +x /usr/local/bin/entrypoint.sh)
 
+et 6 couche apres modification de composer.json ([stage-0  8/13] COPY composer.json composer.lock ./                                0.1s
+ => [stage-0  9/13] RUN composer install --no-dev --no-scripts --no-autoloader --pref  4.2s
+ => [stage-0 10/13] COPY . .                                                           0.1s
+ => [stage-0 11/13] RUN composer dump-autoload --optimize     && mkdir -p data     &&  0.5s
+ => [stage-0 12/13] COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh             0.0s
+ => [stage-0 13/13] RUN chmod +x /usr/local/bin/entrypoint.sh)
+
+- **Expérience B : taille de l'image et couche la plus lourde** :
+`<missing>      11 days ago         RUN /bin/sh -c set -eux;  apt-get update;  a…   365MB     buildkit.dockerfile.v0 et seance-06-web:latest   b5f35c2ef548        775MB          196MB`
 ---
 
 ## 5. Journal IA
@@ -93,13 +105,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : 2/1
+- **Essai seul avant le prompt (durée, résultat)** : 4 min environ et erreur de code
+- **Prompt envoyé** : exemple de Dockerfile avec php et composer
+- **Réponse retenue (résumé)** : les exemple de code dans Dockerfile
+- **Réponse rejetée ou modifiée, avec la raison** : les explication
+- **Vérification effectuée (documentation, test, relecture du code)** : le code ne met plus d'erreur
+- **Apprentissage (une phrase, avec vos mots)** : je comprends maintenant comment dockerfile est initialiser
 
 ### Échange n° 2
 
