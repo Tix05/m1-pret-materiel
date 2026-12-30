@@ -36,7 +36,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 |20h11 | 1 |Configuration du permier conteneurs |la comprehension du commande -v |Documenter Docker |
 |20h30 | 2 |Comprehension du dockerfile |La comprehension de chaque ligne de dockerfile |Documenter avec l'IA |
 |21h06 | 3 |Docker compose et configuration |La composition de docker-compose.yml |se documenter sur cette fichier |
-| | 4 | | | |
+|21h42 | 4 |Persistance des données |Aucune difficulté rencontré | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -56,11 +56,11 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse :
+> Réponse : dans var/lib/docker/nom du donnee. C'est le pret.sqlite qui merite un volume.
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+> Réponse : 
 
 ---
 

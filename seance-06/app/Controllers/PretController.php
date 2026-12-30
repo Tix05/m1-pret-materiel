@@ -20,13 +20,15 @@ class PretController
 
     public static function enregistrer(): void
     {
+        $data = Flight::request()->data;
+
         $valeurs = [
-            'equipement' => (int) Flight::post('equipement', 0),
-            'emprunteur' => Flight::post('emprunteur', ''),
-            'email' => Flight::post('email', ''),
-            'date_sortie' => Flight::post('date_sortie', ''),
-            'date_retour' => Flight::post('date_retour', ''),
-            'remarques' => Flight::post('remarques', ''),
+            'equipement' => (int) ($data->equipement ?? 0),
+            'emprunteur' => $data->emprunteur ?? '',
+            'email' => $data->email ?? '',
+            'date_sortie' => $data->date_sortie ?? '',
+            'date_retour' => $data->date_retour ?? '',
+            'remarques' => $data->remarques ?? '',
         ];
 
         $erreurs = Pret::valider($valeurs);
