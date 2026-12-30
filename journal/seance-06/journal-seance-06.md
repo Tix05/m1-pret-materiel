@@ -34,8 +34,8 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |20h11 | 1 |Configuration du permier conteneurs |la comprehension du commande -v |Documenter Docker |
-|20h30 | 2 |Comprehension du dockerfile | | |
-| | 3 | | | |
+|20h30 | 2 |Comprehension du dockerfile |La comprehension de chaque ligne de dockerfile |Documenter avec l'IA |
+|21h06 | 3 |Docker compose et configuration |La composition de docker-compose.yml |se documenter sur cette fichier |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -52,7 +52,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+> Réponse : parce que c'est le principe de docker, ou tout les machine peuvent lancer mon application si c'est dans le code c'est possible que les autres machines ne peuvent pas lancer mon application mais avec l'environnement partager tout peut lancer. docker compose down deconnecte et supprime les conteneur tandis que avec -v initialise tout du debut.
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
