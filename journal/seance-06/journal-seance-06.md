@@ -5,10 +5,10 @@
 | **Numéro ETU** |ETU005846  |
 | **Nom et prénom** |HERINIAINA Tiavina Todisoa Antonio  |
 | **Date** |30/12/2026  |
-| **Durée réelle** | |
+| **Durée réelle** | Environ 3h|
 | **Dépôt public** |https://github.com/Tix05/m1-pret-materiel/  |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | |
+| **Dernier commit** | commit la derniere partie du seance 6|
 | **Système et version de Docker** |Ubuntu / Docker 29.10.2  |
 
 ---
@@ -38,7 +38,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 |21h06 | 3 |Docker compose et configuration |La composition de docker-compose.yml |se documenter sur cette fichier |
 |21h42 | 4 |Persistance des données |Aucune difficulté rencontré | |
 |22h15 | 5 |couche et cache |sur le regard des couche |bien regarder le log apres reconstruction |
-| | 6 | | | |
+|11h31 | 6 |defis | | |
 
 ### Questions posées par le TP
 
@@ -139,10 +139,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : mise en place du healthcheck dans docker-compose.yml puis redemmarage du conteneur et verification
 - **Résultat** (captures dans `journal/seance-06/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : pas de limites
 
 ---
 
@@ -150,60 +150,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Différence entre une image et un conteneur**
 
-> 
+> si par exemple en prend notre projet le conteneur c'est l'application et l'image c'est le modele qui lance le php
 
 **2. Rôle d'un volume et exemple de donnée à y placer**
 
-> 
+> Le role de volumes est de stocker les donnees de l'application par exemple pour notre application le pret.sqlite
 
 **3. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
 
-> 
+> car docker garde chaque etape en cache et si une etape est modifier tout est reconstruit a partir de cette etape et c'est pour ca qu'il influence la durée de construction
 
 **4. Pourquoi lire la configuration dans les variables d'environnement ?**
 
-> 
+> pour changer la configuration sans modification de code
 
 **5. À quoi sert un fichier `.dockerignore` ?**
 
-> 
+> Il liste les fichier à ne pas copier dans l'images
 
 **6. Un avantage et une limite de Docker pour un projet d'étudiant**
 
-> 
+> L'avantage est que mon application marche sur tout les machines mais parfois elle occupes d'avantages espace disque
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : L'utilité de Docker
+- **Une notion encore floue** : la configuration de Docker si par exemple un autre type d'application
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 20 %
 - **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7)** :
-  1.
-  2.
-  3.
+  1.sqlite facile à installer 
+  2.avec sqlite facile a definir le DB_FILE
+  3.un serveur peut gerer plusieur requete tandis que sqlite n'ecrit qu'une seul fois
 - **Question à poser en début de séance 7** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | x |
+| Lire un `Dockerfile` | ☐ | x | ☐ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | x | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | x | ☐ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | x | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `docker compose up --build` démarre l'application sur `http://localhost:8080`
-- [ ] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-06/` du dépôt public
-- [ ] Captures dans `journal/seance-06/captures/`
-- [ ] Sources placées dans `seance-06/`, commits poussés
-- [ ] Tag `seance-06` créé et poussé
+- [x] `docker compose up --build` démarre l'application sur `http://localhost:8080`
+- [x] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-06/` du dépôt public
+- [x] Captures dans `journal/seance-06/captures/`
+- [x] Sources placées dans `seance-06/`, commits poussés
+- [x] Tag `seance-06` créé et poussé
